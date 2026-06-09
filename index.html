@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventário de Gases de Efeito Estufa (GEE) | Venner Ambiental</title>
+  <meta name="description" content="Realize o Inventário de GEE da sua empresa com a Venner Ambiental. Metodologia GHG Protocol e ISO 14064. Conformidade legal, estratégia ESG e redução de riscos. Orçamento gratuito." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #1F5C4A;
+      --green-mid: #2F7A63;
+      --green-light: #6FA892;
+      --green-accent: #3D9B7A;
+      --beige: #D9D2C3;
+      --white: #FFFFFF;
+      --gray-light: #F3F3F3;
+      --gray-mid: #D9D9D9;
+      --text: #2B2B2B;
+      --text-muted: #5A6B64;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(31,92,74,0.95);
+      backdrop-filter: blur(10px);
+      padding: 16px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: box-shadow 0.3s;
+    }
+    .navbar.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.2); }
+    .navbar img { height: 38px; }
+    .navbar-cta {
+      background: var(--white);
+      color: var(--green-dark);
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .navbar-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--green-dark) 0%, #163F34 40%, #0D2B23 100%);
+      display: flex; align-items: center;
+      padding: 120px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 420px;
+      gap: 60px; align-items: center;
+      position: relative; z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 16px; border-radius: 50px;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      margin-bottom: 20px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge span { width: 6px; height: 6px; background: #7EFFD4; border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+
+    .hero-heading {
+      font-size: clamp(2rem, 3.5vw, 2.9rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 20px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero-heading em { font-style: normal; color: #7EFFD4; }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      font-weight: 400;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-checks {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 10px;
+      margin-bottom: 36px;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .hero-checks li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.95rem; color: rgba(255,255,255,0.9);
+    }
+    .hero-checks li::before {
+      content: "✓";
+      background: var(--green-accent);
+      color: #fff; width: 20px; height: 20px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700; flex-shrink: 0;
+    }
+
+    .hero-trust {
+      display: flex; align-items: center; gap: 24px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .hero-trust-badge {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; color: rgba(255,255,255,0.65);
+      font-weight: 500;
+    }
+    .hero-trust-badge img { height: 28px; opacity: 0.8; }
+
+    /* ── FORM CARD ── */
+    .form-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .form-card-header {
+      text-align: center; margin-bottom: 24px;
+    }
+    .form-card-header h3 {
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--green-dark); margin-bottom: 6px;
+    }
+    .form-card-header p { font-size: 0.85rem; color: var(--text-muted); }
+
+    .form-card form { display: flex; flex-direction: column; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 0.78rem; font-weight: 600; color: var(--text); letter-spacing: 0.02em; }
+    .form-group input, .form-group select {
+      padding: 11px 14px;
+      border: 1.5px solid var(--gray-mid);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--green-mid);
+      box-shadow: 0 0 0 3px rgba(47,122,99,0.12);
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--green-mid), var(--green-dark));
+      color: var(--white);
+      border: none; border-radius: 8px;
+      padding: 14px;
+      font-family: inherit; font-size: 1rem; font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 4px;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(31,92,74,0.35); }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit:disabled { opacity: 0.7; cursor: wait; }
+
+    .form-privacy { font-size: 0.73rem; color: #999; text-align: center; margin-top: 8px; }
+
+    /* success state */
+    .form-success {
+      display: none; text-align: center; padding: 20px 0;
+    }
+    .form-success .success-icon {
+      width: 60px; height: 60px; background: var(--green-mid);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.6rem;
+    }
+    .form-success h4 { font-size: 1.1rem; color: var(--green-dark); font-weight: 700; margin-bottom: 8px; }
+    .form-success p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--gray-light);
+      padding: 28px 40px;
+      border-bottom: 1px solid var(--gray-mid);
+    }
+    .trust-bar-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      gap: 40px; flex-wrap: wrap;
+    }
+    .trust-bar-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .trust-bar-badges { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+    .trust-badge {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 600; color: var(--green-dark);
+    }
+    .trust-badge-icon { font-size: 1.3rem; }
+
+    /* ── SECTION BASE ── */
+    .section { padding: 100px 40px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block;
+      background: rgba(47,122,99,0.1);
+      color: var(--green-mid);
+      font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      padding: 5px 14px; border-radius: 50px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+      font-weight: 800; color: var(--text); line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    .section-title em { font-style: normal; color: var(--green-dark); }
+    .section-sub { font-size: 1rem; color: var(--text-muted); line-height: 1.75; max-width: 620px; }
+
+    /* ── WHY ── */
+    .why-bg { background: var(--white); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 24px; margin-top: 52px;
+    }
+    .why-card {
+      background: var(--gray-light);
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      padding: 32px 28px;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .why-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--green-mid);
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform 0.3s;
+    }
+    .why-card:hover { border-color: var(--green-light); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(31,92,74,0.1); }
+    .why-card:hover::before { transform: scaleY(1); }
+    .why-icon { font-size: 2rem; margin-bottom: 14px; }
+    .why-card h4 { font-size: 1rem; font-weight: 700; color: var(--green-dark); margin-bottom: 10px; }
+    .why-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── RISKS ── */
+    .risks-bg { background: #0D2B23; }
+    .risks-inner { max-width: 1100px; margin: 0 auto; }
+    .risks-header { text-align: center; margin-bottom: 60px; }
+    .risks-header .section-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); }
+    .risks-header .section-title { color: var(--white); }
+    .risks-header .section-sub { color: rgba(255,255,255,0.65); margin: 0 auto; }
+    .risks-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .risk-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .risk-card:hover { background: rgba(255,255,255,0.1); }
+    .risk-num { font-size: 3rem; font-weight: 800; color: rgba(126,255,212,0.3); line-height: 1; margin-bottom: 12px; }
+    .risk-card h4 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .risk-card p { font-size: 0.88rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
+
+    /* ── HOW IT WORKS ── */
+    .steps-bg { background: var(--gray-light); }
+    .steps-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center; margin-top: 52px;
+    }
+    .steps-list { display: flex; flex-direction: column; gap: 0; }
+    .step-item {
+      display: flex; gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--gray-mid);
+      position: relative;
+    }
+    .step-item:last-child { border-bottom: none; }
+    .step-num {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--green-dark); color: var(--white);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 800;
+    }
+    .step-content h4 { font-size: 1rem; font-weight: 700; color: var(--green-dark); margin-bottom: 6px; }
+    .step-content p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; }
+
+    .steps-visual {
+      background: linear-gradient(145deg, var(--green-dark), #0D2B23);
+      border-radius: 20px;
+      padding: 48px 40px;
+      color: var(--white);
+    }
+    .steps-visual h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
+    .steps-visual p { font-size: 0.9rem; color: rgba(255,255,255,0.7); margin-bottom: 32px; }
+    .visual-metrics { display: flex; flex-direction: column; gap: 20px; }
+    .metric-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.07);
+      border-radius: 10px; padding: 16px 20px;
+    }
+    .metric-label { font-size: 0.85rem; color: rgba(255,255,255,0.75); }
+    .metric-value { font-size: 1.1rem; font-weight: 700; color: #7EFFD4; }
+
+    /* ── METHODOLOGY ── */
+    .method-bg { background: var(--white); }
+    .method-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 20px; margin-top: 52px;
+    }
+    .method-card {
+      text-align: center; padding: 32px 20px;
+      border: 1.5px solid var(--gray-mid);
+      border-radius: 14px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .method-card:hover { border-color: var(--green-mid); box-shadow: 0 8px 30px rgba(31,92,74,0.12); }
+    .method-icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .method-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; }
+    .method-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-dark) 100%);
+      padding: 80px 40px;
+      position: relative; overflow: hidden;
+    }
+    .cta-band::before {
+      content: ''; position: absolute; top: -50%; right: -10%;
+      width: 500px; height: 500px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .cta-band-inner {
+      max-width: 900px; margin: 0 auto;
+      text-align: center; position: relative; z-index: 1;
+    }
+    .cta-band h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; color: var(--white); margin-bottom: 16px; }
+    .cta-band p { font-size: 1rem; color: rgba(255,255,255,0.82); max-width: 560px; margin: 0 auto 36px; line-height: 1.7; }
+    .cta-btn {
+      display: inline-block;
+      background: var(--white); color: var(--green-dark);
+      padding: 16px 44px; border-radius: 8px;
+      font-weight: 800; font-size: 1rem;
+      text-decoration: none; letter-spacing: 0.02em;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #0D2B23; padding: 48px 40px 32px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer img { height: 36px; }
+    .footer-info { font-size: 0.82rem; color: rgba(255,255,255,0.5); text-align: center; margin-top: 24px; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .why-grid { grid-template-columns: 1fr; }
+      .risks-grid { grid-template-columns: 1fr; }
+      .steps-layout { grid-template-columns: 1fr; }
+      .method-grid { grid-template-columns: repeat(2,1fr); }
+      .navbar { padding: 14px 20px; }
+      .section { padding: 70px 20px; }
+      .hero { padding: 100px 20px 60px; }
+    }
+    @media (max-width: 600px) {
+      .method-grid { grid-template-columns: 1fr; }
+      .trust-bar-inner { flex-direction: column; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <img src="data:image/png;base64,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" alt="Venner Ambiental" />
+  <a href="#form-contato" class="navbar-cta">Solicitar Orçamento</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <!-- Copy -->
+    <div class="hero-copy">
+      <div class="hero-badge"><span></span> Consultoria Ambiental Especializada</div>
+      <h1 class="hero-heading">
+        Sua empresa está preparada para as <em>novas exigências de carbono</em>?
+      </h1>
+      <p class="hero-sub">
+        O Inventário de Gases de Efeito Estufa (GEE) deixou de ser opcional. Empresas sem dados confiáveis de emissão perdem contratos, enfrentam penalizações e ficam fora da cadeia ESG. A Venner Ambiental conduz esse processo do início ao fim — com precisão, agilidade e conformidade total.
+      </p>
+      <ul class="hero-checks">
+        <li>Metodologia GHG Protocol e ISO 14064 reconhecidas globalmente</li>
+        <li>Diagnóstico completo dos Escopos 1, 2 e 3</li>
+        <li>Relatório técnico pronto para auditorias e programas ESG</li>
+        <li>13 anos de experiência em engenharia ambiental</li>
+      </ul>
+      <div class="hero-trust">
+        <div class="hero-trust-badge">
+          <span style="font-size:1.4rem">🏆</span>
+          <span>GHG Protocol</span>
+        </div>
+        <div class="hero-trust-badge">
+          <span style="font-size:1.4rem">📋</span>
+          <span>ISO 14064</span>
+        </div>
+        <div class="hero-trust-badge">
+          <span style="font-size:1.4rem">🌿</span>
+          <span>13 anos no mercado</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-card" id="form-contato">
+      <div class="form-card-header">
+        <h3>Solicite seu orçamento gratuito</h3>
+        <p>Retornamos em até 24 horas úteis</p>
+      </div>
+      <form id="lead-form">
+        <div class="form-group">
+          <label for="nome">Nome completo *</label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail corporativo *</label>
+          <input type="email" id="email" name="email" placeholder="voce@empresa.com.br" required />
+        </div>
+        <div class="form-group">
+          <label for="telefone">Telefone / WhatsApp *</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required />
+        </div>
+        <div class="form-group">
+          <label for="empresa">Empresa *</label>
+          <input type="text" id="empresa" name="empresa" placeholder="Nome da sua empresa" required />
+        </div>
+        <div class="form-group">
+          <label for="cargo">Cargo *</label>
+          <input type="text" id="cargo" name="cargo" placeholder="Ex: Gerente de Sustentabilidade" />
+        </div>
+        <button type="submit" class="btn-submit" id="btn-submit">
+          Quero meu orçamento gratuito →
+        </button>
+        <p class="form-privacy">🔒 Seus dados estão protegidos. Sem spam.</p>
+      </form>
+      <div class="form-success" id="form-success">
+        <div class="success-icon">✅</div>
+        <h4>Recebemos sua solicitação!</h4>
+        <p>Nossa equipe entrará em contato em breve para alinhar escopo e metodologia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <span class="trust-bar-label">Conformidade com</span>
+    <div class="trust-bar-badges">
+      <div class="trust-badge"><span class="trust-badge-icon">📗</span> GHG Protocol</div>
+      <div class="trust-badge"><span class="trust-badge-icon">📘</span> ISO 14064</div>
+      <div class="trust-badge"><span class="trust-badge-icon">🌎</span> UNFCCC</div>
+      <div class="trust-badge"><span class="trust-badge-icon">📊</span> GRI Standards</div>
+      <div class="trust-badge"><span class="trust-badge-icon">🎯</span> SBTi Compatible</div>
+    </div>
+  </div>
+</div>
+
+<!-- POR QUE SUA EMPRESA PRECISA -->
+<section class="section why-bg">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">Por que agir agora</span>
+      <h2 class="section-title">O mercado exige transparência climática.<br><em>A sua empresa está pronta?</em></h2>
+      <p class="section-sub">Reguladores, investidores e clientes já exigem dados de emissão verificáveis. Quem não mapear hoje, pagará mais caro amanhã — em multas, em contratos perdidos e em reputação.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">⚖️</div>
+        <h4>Conformidade Legal e Regulatória</h4>
+        <p>A legislação ambiental brasileira avança em velocidade acelerada. O Inventário de GEE antecipa exigências do RECLIMA, evita autuações e coloca sua empresa à frente da regulamentação.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">📈</div>
+        <h4>Vantagem Competitiva e ESG</h4>
+        <p>Empresas com dados de carbono verificáveis acessam mais facilmente linhas de crédito ESG, contratos com grandes corporações e mercados internacionais que exigem cadeia de fornecimento neutra.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">💰</div>
+        <h4>Redução de Custos Operacionais</h4>
+        <p>O mapeamento de emissões revela ineficiências energéticas e operacionais invisíveis. Muitas empresas economizam 10–20% em custos após identificar pontos críticos de desperdício.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🌐</div>
+        <h4>Acesso ao Mercado de Carbono</h4>
+        <p>O inventário é o pré-requisito para participar do mercado voluntário de carbono e do futuro mercado regulado brasileiro. Quem tiver dados agora terá a maior vantagem de posicionamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISCOS -->
+<section class="section risks-bg">
+  <div class="risks-inner">
+    <div class="risks-header reveal">
+      <span class="section-tag">Consequências de não agir</span>
+      <h2 class="section-title" style="color:var(--white)">Ignorar as emissões tem um preço.<br>E ele está subindo.</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.65); margin: 0 auto;">Empresas que postergam o Inventário de GEE enfrentam consequências crescentes nos próximos anos.</p>
+    </div>
+    <div class="risks-grid">
+      <div class="risk-card reveal">
+        <div class="risk-num">01</div>
+        <h4>Penalizações e Autuações</h4>
+        <p>Com a regulamentação avançando, empresas sem inventário ficam sujeitas a multas administrativas e restrições de licenciamento ambiental.</p>
+      </div>
+      <div class="risk-card reveal">
+        <div class="risk-num">02</div>
+        <h4>Exclusão de Cadeias de Valor</h4>
+        <p>Grandes corporações e multinacionais já exigem dados de carbono dos fornecedores. Quem não tem inventário perde contratos para concorrentes que têm.</p>
+      </div>
+      <div class="risk-card reveal">
+        <div class="risk-num">03</div>
+        <h4>Acesso Negado a Crédito ESG</h4>
+        <p>Bancos e fundos ESG priorizam empresas com dados verificáveis. Sem inventário, sua empresa paga juros mais altos e perde linhas de financiamento verde.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="section steps-bg">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">Nosso processo</span>
+      <h2 class="section-title">Do diagnóstico ao relatório final:<br><em>metodologia clara e transparente</em></h2>
+    </div>
+    <div class="steps-layout">
+      <div class="steps-list">
+        <div class="step-item reveal">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>Kickoff e Escopo do Projeto</h4>
+            <p>Reunião inicial para entender o porte, setor e operações da empresa. Definimos os limites organizacionais, operacionais e os escopos de emissão (1, 2 e 3) que serão inventariados.</p>
+          </div>
+        </div>
+        <div class="step-item reveal">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>Coleta Estruturada de Dados</h4>
+            <p>Disponibilizamos formulários e orientação técnica para coleta eficiente de dados de consumo de combustível, energia, frota, refrigeração, resíduos e cadeia de fornecimento.</p>
+          </div>
+        </div>
+        <div class="step-item reveal">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>Cálculo e Validação das Emissões</h4>
+            <p>Aplicamos os fatores de emissão reconhecidos internacionalmente e calculamos o total de tCO₂e por categoria e escopo, com rastreabilidade completa da metodologia.</p>
+          </div>
+        </div>
+        <div class="step-item reveal">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h4>Entrega do Relatório Técnico</h4>
+            <p>Relatório executivo + relatório técnico completo, com visão por escopo e atividade, pronto para auditorias, relatórios ESG e programas como CDP, GRI e SBTi.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps-visual reveal">
+        <h3>O que você recebe ao final</h3>
+        <p>Um conjunto completo de informações para tomar decisões estratégicas com segurança.</p>
+        <div class="visual-metrics">
+          <div class="metric-row">
+            <span class="metric-label">📄 Relatório Técnico Auditável</span>
+            <span class="metric-value">✓</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">📊 Visão por Escopo 1, 2 e 3</span>
+            <span class="metric-value">✓</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">🎯 Plano de Redução de Emissões</span>
+            <span class="metric-value">✓</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">📋 Conformidade GHG + ISO 14064</span>
+            <span class="metric-value">✓</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">💬 Suporte técnico durante o processo</span>
+            <span class="metric-value">✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METODOLOGIA -->
+<section class="section method-bg">
+  <div class="section-inner">
+    <div style="text-align:center" class="reveal">
+      <span class="section-tag">Diferenciais técnicos</span>
+      <h2 class="section-title">Por que escolher a <em>Venner Ambiental</em>?</h2>
+      <p class="section-sub" style="margin: 0 auto;">13 anos dedicados à engenharia ambiental. Metodologia reconhecida. Equipe técnica sênior. Entrega que resiste a qualquer auditoria.</p>
+    </div>
+    <div class="method-grid">
+      <div class="method-card reveal">
+        <div class="method-icon">🔬</div>
+        <h4>Precisão Metodológica</h4>
+        <p>Aplicamos o GHG Protocol e a ISO 14064 com rigor técnico, garantindo dados que suportam auditorias de terceira parte.</p>
+      </div>
+      <div class="method-card reveal">
+        <div class="method-icon">👥</div>
+        <h4>Equipe de Engenheiros Sênior</h4>
+        <p>Consultores com experiência em órgãos ambientais e projetos de grande porte conduzem cada etapa do inventário.</p>
+      </div>
+      <div class="method-card reveal">
+        <div class="method-icon">⚡</div>
+        <h4>Processo Ágil e Orientado</h4>
+        <p>Estruturamos a coleta de dados para minimizar o tempo da sua equipe, sem abrir mão da completude e qualidade.</p>
+      </div>
+      <div class="method-card reveal">
+        <div class="method-icon">🛡️</div>
+        <h4>13 Anos de Expertise</h4>
+        <p>Atuamos em todo o Brasil com empresas de setores variados, do industrial ao de serviços, da PME à grande corporação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-band">
+  <div class="cta-band-inner reveal">
+    <h2>Dê o primeiro passo rumo à conformidade climática</h2>
+    <p>Solicite agora seu orçamento gratuito e descubra como a Venner Ambiental pode conduzir o inventário da sua empresa com agilidade e precisão.</p>
+    <a href="#form-contato" class="cta-btn">Quero meu orçamento gratuito →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <img src="data:image/png;base64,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" alt="Venner Ambiental" />
+    <div style="color:rgba(255,255,255,0.6); font-size:0.82rem; text-align:right">
+      <div>vennerambiental.com.br</div>
+      <div>contato@vennerambiental.com.br</div>
+    </div>
+  </div>
+  <p class="footer-info">© 2026 Venner Ambiental. Todos os direitos reservados. | <a href="#" style="color:rgba(255,255,255,0.4); text-decoration:none">Política de Privacidade</a></p>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Phone mask
+  const telInput = document.getElementById('telefone');
+  telInput && telInput.addEventListener('input', (e) => {
+    let v = e.target.value.replace(/\D/g, '');
+    if (v.length <= 10) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/, '() -');
+    else v = v.replace(/(\d{2})(\d{5})(\d{0,4})/, '() -');
+    e.target.value = v;
+  });
+
+  // Form submission → RD Station
+  document.getElementById('lead-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('btn-submit');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    const data = {
+      token_rdstation: 'SEU_TOKEN_RDSTATION_AQUI',
+      identificador: 'inventario-gee-lp',
+      nome: document.getElementById('nome').value,
+      email: document.getElementById('email').value,
+      telefone: document.getElementById('telefone').value,
+      empresa: document.getElementById('empresa').value,
+      cargo: document.getElementById('cargo').value,
+      tags: ['inventario-gee', 'google-ads']
+    };
+
+    try {
+      // RD Station Conversion API v1 (JSONP-compatible, public token)
+      const params = new URLSearchParams();
+      Object.entries(data).forEach(([k, v]) => {
+        if (Array.isArray(v)) v.forEach(tag => params.append(k, tag));
+        else params.set(k, v);
+      });
+
+      await fetch('https://www.rdstation.com.br/api/1.2/conversions', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: params.toString()
+      });
+    } catch (_) {}
+
+    // Show success regardless (no-cors won't expose response)
+    document.getElementById('lead-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+
+    // GA4 event (if applicable)
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'lead', { event_category: 'inventario-gee', event_label: 'hero-form' });
+    }
+  });
+</script>
+</body>
+</html>
